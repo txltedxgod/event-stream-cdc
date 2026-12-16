@@ -1,16 +1,18 @@
-from typing import Dict, Any, List, Optional
 import time
 import uuid
+from typing import Any
+
 from cdc.dlq_router import DLQRouter, RoutingDecision
 
+
 class CDCEngine:
-    def __init__(self, dlq_router: Optional[DLQRouter] = None):
-        self.outbox: List[Dict[str, Any]] = []
-        self.stream: List[Dict[str, Any]] = []
-        self.dead_letter_queue: List[Dict[str, Any]] = []
+    def __init__(self, dlq_router: DLQRouter | None = None):
+        self.outbox: list[dict[str, Any]] = []
+        self.stream: list[dict[str, Any]] = []
+        self.dead_letter_queue: list[dict[str, Any]] = []
         self.dlq_router = dlq_router or DLQRouter()
 
-    def capture_mutation(self, table: str, op: str, data: Dict[str, Any]) -> str:
+    def capture_mutation(self, table: str, op: str, data: dict[str, Any]) -> str:
         evt_id = str(uuid.uuid4())
         event = {
             "event_id": evt_id,

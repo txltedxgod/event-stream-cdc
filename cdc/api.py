@@ -1,6 +1,8 @@
+from typing import Any
+
 from fastapi import FastAPI
 from pydantic import BaseModel
-from typing import Dict, Any
+
 from cdc.engine import CDCEngine
 
 app = FastAPI(title="Event Stream CDC", version="0.1.0")
@@ -9,7 +11,7 @@ cdc = CDCEngine()
 class MutationReq(BaseModel):
     table: str
     operation: str
-    data: Dict[str, Any]
+    data: dict[str, Any]
 
 @app.post("/api/v1/capture")
 def capture(req: MutationReq):
