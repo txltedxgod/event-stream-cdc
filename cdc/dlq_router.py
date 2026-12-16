@@ -6,14 +6,13 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass
-from typing import Dict, Any, Optional
 
 
 @dataclass
 class RoutingDecision:
     target_topic: str
     is_terminal_dlq: bool
-    headers: Dict[str, str]
+    headers: dict[str, str]
 
 
 class DLQRouter:
@@ -36,8 +35,8 @@ class DLQRouter:
         return f"{original_topic}.retry-{safe_attempt}"
 
     def build_headers(
-        self, error_msg: str, attempt: int, extra_metadata: Optional[Dict[str, str]] = None
-    ) -> Dict[str, str]:
+        self, error_msg: str, attempt: int, extra_metadata: dict[str, str] | None = None
+    ) -> dict[str, str]:
         """Construct standard retry/DLQ trace headers."""
         headers = {
             "x-retry-attempt": str(attempt),

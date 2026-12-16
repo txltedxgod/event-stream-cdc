@@ -1,5 +1,5 @@
 import pytest
-from cdc.dlq_router import DLQRouter, RoutingDecision
+from cdc.dlq_router import DLQRouter
 from cdc.engine import CDCEngine
 
 

@@ -1,5 +1,6 @@
 from cdc.engine import CDCEngine
 
+
 def test_cdc_outbox_flush():
     c = CDCEngine()
     e1 = c.capture_mutation("users", "INSERT", {"name": "Alice"})
